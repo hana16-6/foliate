@@ -1,0 +1,34 @@
+# Repo-level rules. `frontend/` and `backend/` each have their own .gitignore
+# covering their build output and dependencies.
+
+# Dependencies and build output, wherever they appear
+node_modules/
+dist/
+build/
+
+# Environment — never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Uploaded avatars live on the server's disk, not in the repo
+backend/uploads/
+
+# Local editor/tool state.
+# Leading ** so these match in subdirectories, not just the repo root.
+**/.claude/settings.local.json
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS and scratch
+.DS_Store
+*.local
+coverage/
