@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+* {
+  box-sizing: border-box;
+}
+
+@theme {
+  --color-aurora: #f26a8d;
+}
+
+@font-face {
+  font-family: 'DINNextLTArabic';
+  src: local('DINNextLTArabic-Regular'), url('../fonts/DINNextLTArabic.ttf');
+}
+
+body {
+  font-family: 'DINNextLTArabic', sans-serif;
+  overflow-x: hidden;
+  /* background-color and color are applied from the active antd theme token
+     by AntDesignProvider — a hardcoded value here cannot follow dark mode. */
+}
+
+.ant-modal .ant-modal-footer {
+  display: flex;
+}
+
+.ant-modal .ant-modal-footer > .ant-btn + .ant-btn {
+  flex: 1;
+}
+
+.operation-modal .ant-modal-footer {
+  padding-bottom: 24px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: #eef2f6;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.timeline-dot.is-neutral {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
+}
+
+.timeline-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timeline-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.timeline-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.timeline-equation {
+  font-size: 16px;
+}
+
+.timeline-equation .timeline-result {
+  font-weight: 700;
+}
+
+.timeline-meta {
+  color: #6b7280;
+}
+
+.discussion-panel {
+  border-radius: 12px;
+}
+
+.timeline-card {
+  border-radius: 10px;
+}
