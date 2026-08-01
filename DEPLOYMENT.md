@@ -121,12 +121,23 @@ Run it twice — once for `JWT_ACCESS_SECRET`, once for `JWT_REFRESH_SECRET`. Th
 
 | Setting | Value |
 |---|---|
-| Root Directory | `backend` |
+| **Root Directory** | **`backend`** |
 | Runtime | Node |
 | Build Command | `npm install` |
 | Start Command | `npm start` |
 | Health Check Path | `/api/health` |
 | Instance Type | Free (see caveat below) |
+
+> **Root Directory is the one that catches everyone.** Leave it blank and Render runs `npm install` at the repo root, where there is no `package.json`, and the build dies with:
+>
+> ```
+> npm error path /opt/render/project/src/package.json
+> npm error enoent Could not read package.json
+> ```
+>
+> It is under Settings → Build & Deploy → Root Directory, not on the creation form's first screen.
+
+The Node version is pinned to 22 by `backend/.node-version`. Don't set a `NODE_VERSION` environment variable — it overrides the file. Without the pin, Render resolves `engines: ">=20"` to the newest build it has (Node 26 at time of writing), which has no prebuilt `bcrypt` binary and forces a source compile.
 
 **Environment variables** (Render → Environment). Copy from `backend/.env.example`, using the *rotated* values from Step 2:
 
@@ -143,7 +154,6 @@ BCRYPT_SALT_ROUNDS=10
 DEFAULT_PAGE_SIZE=10
 MAX_PAGE_SIZE=100
 MAX_TREE_DEPTH=10
-NODE_VERSION=20
 ```
 
 Leave `ALLOWED_ORIGINS` as-is for now; you'll add the Vercel domain in Step 5. **Do not set `PORT`** — Render injects it, and `src/config/env.js` already reads `process.env.PORT`.
@@ -256,6 +266,8 @@ A fully free deployment is realistic here; the only real compromise is the backe
 | "Cannot reach the server" toast | Backend asleep (wait ~50s) or wrong `VITE_SERVER_URL` |
 | CORS error in console | Vercel domain missing from `ALLOWED_ORIGINS` |
 | 404 on refresh of a deep link | `vercel.json` missing or Root Directory wrong |
+| Build exits 254, `ENOENT ... /opt/render/project/src/package.json` | Root Directory not set to `backend` |
+| `node-pre-gyp` / `gyp ERR!` during install | Node version too new for bcrypt's prebuilds — check `.node-version` is being honoured |
 | Backend won't boot | Missing required env var — Render logs name it exactly |
 | `database: "disconnected"` on `/api/health` | Atlas IP allow-list, or wrong password |
 | Avatars 404 after a redeploy | Expected on ephemeral disk — see Step 0 |
